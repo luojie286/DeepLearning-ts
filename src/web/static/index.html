@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RHINE LAB // CS Cognition Review Terminal</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Subtle Orbital Background Decoration (Rhine Lab / Lone Trail Motif) -->
+  <div class="orbit-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 640 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="480" cy="140" r="280" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 6" />
+      <circle cx="480" cy="140" r="210" stroke="currentColor" stroke-width="0.6" />
+      <circle cx="480" cy="140" r="135" stroke="currentColor" stroke-width="0.6" stroke-dasharray="10 5" />
+      <circle cx="480" cy="140" r="64" stroke="var(--accent)" stroke-width="0.9" opacity="0.55" />
+      <line x1="160" y1="140" x2="640" y2="140" stroke="currentColor" stroke-width="0.5" />
+      <line x1="480" y1="0" x2="480" y2="460" stroke="currentColor" stroke-width="0.5" />
+      <circle cx="345" cy="140" r="3" fill="var(--accent)" opacity="0.7" />
+      <circle cx="480" cy="350" r="2.5" fill="currentColor" opacity="0.5" />
+    </svg>
+  </div>
+
+  <div class="app-shell">
+    <!-- Left Instrument Rail / Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="38" height="38" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="20" cy="20" r="11" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="20" cy="20" r="4" fill="var(--accent)" />
+            <line x1="20" y1="2" x2="20" y2="11" stroke="currentColor" stroke-width="1.2" />
+            <line x1="20" y1="29" x2="20" y2="38" stroke="currentColor" stroke-width="1.2" />
+            <line x1="2" y1="20" x2="11" y2="20" stroke="currentColor" stroke-width="1.2" />
+            <line x1="29" y1="20" x2="38" y2="20" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-kicker mono">RHINE LAB // CS-UNIT</div>
+          <div class="brand-title">COGNITION OS</div>
+          <div class="brand-sub mono">FSRS-4.5 · LOW-TOKEN</div>
+        </div>
+      </div>
+
+      <div class="rail-divider"><span>MODULES</span></div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-code mono">01</span>
+          <span class="nav-text">
+            <span class="nav-zh">总览控制台</span>
+            <span class="nav-en mono">OVERVIEW</span>
+          </span>
+        </button>
+        <button class="nav-item" data-view="review">
+          <span class="nav-code mono">02</span>
+          <span class="nav-text">
+            <span class="nav-zh">沉浸考核终端</span>
+            <span class="nav-en mono">RECALL CHAMBER</span>
+          </span>
+        </button>
+        <button class="nav-item" data-view="kb">
+          <span class="nav-code mono">03</span>
+          <span class="nav-text">
+            <span class="nav-zh">知识档案库</span>
+            <span class="nav-en mono">ARCHIVE FTS5</span>
+          </span>
+        </button>
+        <button class="nav-item" data-view="benchmark">
+          <span class="nav-code mono">04</span>
+          <span class="nav-text">
+            <span class="nav-zh">Token 实验台</span>
+            <span class="nav-en mono">EFFICIENCY LAB</span>
+          </span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-code mono">05</span>
+          <span class="nav-text">
+            <span class="nav-zh">终端参数</span>
+            <span class="nav-en mono">PARAMETERS</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sys-readout">
+          <div class="sys-row">
+            <span class="sys-label mono">LINK</span>
+            <span class="sys-val mono"><span class="pulse-dot"></span><span id="backend-text">INIT...</span></span>
+          </div>
+          <div class="sys-row">
+            <span class="sys-label mono">PROTO</span>
+            <span class="sys-val mono">3-TIER / KV-CACHE</span>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-full" id="btn-sidebar-ingest">
+          <span class="mono">[SYNC]</span> 增量同步 notes/
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <!-- Top Telemetry Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="section-code mono" id="page-code">RL-01 // COGNITION OVERVIEW</div>
+          <h1 class="page-title" id="page-title">总览控制台</h1>
+          <p class="page-subtitle" id="page-subtitle">面向计算机科学专业的渐进式考核与极致低 Token 上下文工程</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-theme mono" id="btn-theme-toggle" title="切换莱茵昼夜轨道模式">
+            <span id="theme-indicator">☀ DAYLIGHT</span>
+          </button>
+          <button class="btn btn-outline" id="btn-top-audit">档案体检</button>
+          <button class="btn btn-primary" id="btn-top-start-review">启动考核 →</button>
+        </div>
+      </header>
+
+      <!-- Toast -->
+      <div id="toast" class="toast hidden mono"></div>
+
+      <!-- VIEW 1: DASHBOARD -->
+      <section id="view-dashboard" class="view active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-code mono">METRIC.01</span>
+              <span class="kpi-label">知识档案总数</span>
+            </div>
+            <div class="kpi-value mono" id="kpi-total-cards">--</div>
+            <div class="kpi-foot mono" id="kpi-compression">COMPRESSION --</div>
+          </div>
+          <div class="kpi-card kpi-accent">
+            <div class="kpi-head">
+              <span class="kpi-code mono">METRIC.02</span>
+              <span class="kpi-label">当前待复习 (DUE)</span>
+            </div>
+            <div class="kpi-value mono accent" id="kpi-due-cards">--</div>
+            <div class="kpi-foot mono">SCHEDULER: FSRS-4.5 DSR</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-code mono">METRIC.03</span>
+              <span class="kpi-label">未解决知识盲区</span>
+            </div>
+            <div class="kpi-value mono warn" id="kpi-weaknesses">--</div>
+            <div class="kpi-foot mono" id="kpi-reviews">REVIEWS: --</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-code mono">METRIC.04</span>
+              <span class="kpi-label">Token 账本节省</span>
+            </div>
+            <div class="kpi-value mono success" id="kpi-token-savings">--</div>
+            <div class="kpi-foot mono" id="kpi-token-detail">IN -- / CACHE --</div>
+          </div>
+        </div>
+
+        <div class="panel corner-ticks">
+          <div class="panel-header">
+            <div>
+              <div class="panel-kicker mono">SECTOR MATRIX // 06 DOMAINS</div>
+              <h2>计算机科学六大知识域掌握矩阵</h2>
+            </div>
+            <span class="spec-tag mono">INTERLEAVING · L1→L4</span>
+          </div>
+          <div id="domain-grid" class="domain-grid"></div>
+        </div>
+
+        <div class="panel corner-ticks" id="dashboard-audit-panel" style="display:none;">
+          <div class="panel-header">
+            <div>
+              <div class="panel-kicker mono">DIAGNOSTIC REPORT</div>
+              <h2>知识库结构体检结果</h2>
+            </div>
+            <button class="btn btn-outline btn-sm" id="btn-close-audit">收起</button>
+          </div>
+          <div id="dashboard-audit-body"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: REVIEW STUDIO -->
+      <section id="view-review" class="view">
+        <div class="toolbar">
+          <div class="control-group">
+            <label class="mono">SECTOR // 知识域</label>
+            <select id="rev-domain">
+              <option value="">ALL (智能交错)</option>
+              <option value="theory">理论 / 八股 (theory)</option>
+              <option value="project">项目实战 (project)</option>
+              <option value="syntax">语法细节 (syntax)</option>
+              <option value="algorithm">算法思维 (algorithm)</option>
+              <option value="new_tech">新技术 (new_tech)</option>
+              <option value="english">计算机英语 (english)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="mono">PROTOCOL // 考核模式</label>
+            <select id="rev-mode">
+              <option value="">AUTO (按域匹配)</option>
+              <option value="bagu">八股深挖 (bagu)</option>
+              <option value="project">项目拷打 (project)</option>
+              <option value="syntax">语法排坑 (syntax)</option>
+              <option value="algo">算法思维 (algo)</option>
+              <option value="open">开放思考 (open)</option>
+              <option value="english">计算机英语 (english)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="mono">GRADE // 难度梯度</label>
+            <select id="rev-level">
+              <option value="">AUTO (FSRS 晋级)</option>
+              <option value="1">L1 · 基础回忆</option>
+              <option value="2">L2 · 理解辨析</option>
+              <option value="3">L3 · 应用排错/拷打</option>
+              <option value="4">L4 · 拓展迁移</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="btn-next-question">抽取下一题 →</button>
+        </div>
+
+        <div id="review-empty" class="empty-state corner-ticks">
+          <div class="empty-kicker mono">STANDBY // AWAITING EXECUTION</div>
+          <div class="empty-title">考核终端就绪</div>
+          <p class="muted">系统将依据 FSRS-4.5 遗忘紧迫度与历史盲区权重调度试题，并以最低 Token 的 3 层上下文发送至考官引擎。</p>
+          <button class="btn btn-primary" id="btn-empty-start">立即启动抽题 →</button>
+        </div>
+
+        <div id="review-active" class="review-stage hidden">
+          <!-- Dark Aerospace Telemetry Bar -->
+          <div class="telemetry-bar">
+            <div class="telemetry-left">
+              <span class="t-chip t-chip-domain mono" id="q-domain-badge">THEORY</span>
+              <span class="t-chip t-chip-mode mono" id="q-mode-badge">BAGU</span>
+              <span class="t-chip t-chip-level mono" id="q-level-badge">L1</span>
+              <span class="t-chip t-chip-ext mono hidden" id="q-ext-badge">EXT // 拓展</span>
+            </div>
+            <div class="telemetry-right mono" id="q-telemetry-text">
+              TIER 1 · 370 TOK
+            </div>
+          </div>
+
+          <!-- Question Instrument Panel -->
+          <div class="panel corner-ticks question-panel">
+            <div class="breadcrumb mono" id="q-breadcrumb">--</div>
+            <div class="weakness-alert hidden" id="q-weakness-box"></div>
+            <div class="question-text" id="q-text">--</div>
+
+            <div class="question-extras">
+              <button class="btn btn-outline btn-sm" id="btn-toggle-hint">[HINT] 思路提示</button>
+              <button class="btn btn-outline btn-sm" id="btn-toggle-ctx">[INSPECT] 上下文 Token 透视</button>
+            </div>
+            <div id="q-hint-box" class="callout hidden"></div>
+            <div id="q-ctx-box" class="ctx-inspector hidden">
+              <div class="ctx-col">
+                <div class="ctx-label mono">STATIC PREFIX // 可命中 PROMPT CACHE</div>
+                <pre id="ctx-prefix-pre"></pre>
+              </div>
+              <div class="ctx-col">
+                <div class="ctx-label mono">DYNAMIC SUFFIX // 单卡按需注入</div>
+                <pre id="ctx-suffix-pre"></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Answer Input -->
+          <div class="panel answer-panel" id="answer-panel">
+            <div class="answer-head">
+              <label class="field-label" for="answer-input">RESPONSE INPUT // 作答区</label>
+              <span class="muted mono">CTRL + ENTER 提交</span>
+            </div>
+            <textarea id="answer-input" rows="5" placeholder="请围绕核心机制、底层因果链、边界条件或架构权衡作答..."></textarea>
+            <div class="answer-actions">
+              <button class="btn btn-outline" id="btn-skip-answer">不会 / 直接纠偏</button>
+              <button class="btn btn-primary" id="btn-submit-answer">提交并评估 →</button>
+            </div>
+          </div>
+
+          <!-- Evaluation Panel -->
+          <div class="panel corner-ticks eval-panel hidden" id="eval-panel">
+            <div class="eval-header">
+              <div class="eval-score-group">
+                <span class="rating-pill mono" id="eval-rating-pill">3 / 4 GOOD</span>
+                <span class="mono muted" id="eval-level-shift">L1 → L2</span>
+                <span class="mono muted" id="eval-due-days">NEXT: 3.7D</span>
+              </div>
+              <span class="mono muted" id="eval-tokens-meta">--</span>
+            </div>
+            <div class="eval-verdict" id="eval-verdict"></div>
+            <div class="eval-gap hidden" id="eval-gap"></div>
+            <div class="eval-followup" id="eval-followup"></div>
+            <div class="eval-actions">
+              <button class="btn btn-primary" id="btn-eval-next">进入下一题 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: KNOWLEDGE BASE (RHINELABUI 3D WEBGL ARCHIVE BANK) -->
+      <section id="view-kb" class="view view-kb-stage">
+        <div class="kb-rhine-stage" id="kb-rhine-stage">
+          <canvas id="rhine-canvas"></canvas>
+
+          <!-- Frameless RhineLabUI HUD Overlay (KB-only) -->
+          <div class="kb-hud" id="kb-hud">
+            <div class="kb-hud-brand">
+              <div class="kb-brand-main">RHINE LAB</div>
+              <div class="kb-brand-mid">SYNTHESIZE INFORMATION</div>
+              <div class="kb-brand-os">ANALYSIS <strong>OS</strong></div>
+            </div>
+
+            <div class="kb-hud-top-right">
+              <button class="kb-hud-link" id="btn-kb-open-search" title="零 Token FTS5 检索 (/)">
+                <span>⌕ ARCHIVE INDEX</span>
+                <kbd>/</kbd>
+              </button>
+              <button class="kb-hud-link" id="btn-kb-toggle-list" title="切换 3D 档案阵列 / 列表视图">
+                <span id="kb-mode-label">LIST VIEW</span>
+              </button>
+            </div>
+
+            <!-- Center-Right Floating Archive Callout -->
+            <div class="kb-callout" id="kb-callout">
+              <div class="kb-callout-path">
+                <span>INTERNAL DATABASE</span>
+                <span class="slash">/</span>
+                <span id="kb-domain-zh">理论 / 八股</span>
+              </div>
+              <h2 class="kb-callout-file" id="kb-file-number">FILE NUMBER: X-001</h2>
+              <div class="kb-callout-rule-row">
+                <span class="kb-callout-dot"></span>
+                <div class="kb-callout-rule"></div>
+              </div>
+              <div class="kb-callout-sub-row">
+                <div>
+                  <div class="kb-callout-title" id="kb-card-title">加载知识档案中...</div>
+                  <div class="kb-callout-meta mono" id="kb-card-meta">L1 · DISTILL --/-- TOK</div>
+                </div>
+                <div class="kb-callout-ref mono">REFERENCE AREA</div>
+              </div>
+              <div class="kb-callout-actions">
+                <button class="kb-access-btn" id="btn-kb-access-file">
+                  <span>ACCESS FILE</span>
+                  <span class="arrow">→</span>
+                </button>
+                <button class="kb-access-btn kb-access-secondary" id="btn-kb-quick-quiz">
+                  <span>QUICK QUIZ</span>
+                  <span class="arrow">↗</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bottom-Left Counter -->
+            <div class="kb-bottom-left">
+              <div class="kb-select-kicker">ARCHIVE / SELECT</div>
+              <div class="kb-select-nums">
+                <span class="kb-num-big" id="kb-row-curr">01</span>
+                <span class="kb-num-sep">/</span>
+                <span class="kb-num-total" id="kb-row-total">01</span>
+              </div>
+              <div class="kb-auth-status mono">
+                <span class="kb-auth-dot"></span>
+                <span>SESSION AUTHORIZED · FSRS-4.5</span>
+              </div>
+            </div>
+
+            <!-- Bottom-Center Navigation Console -->
+            <div class="kb-bottom-center">
+              <div class="kb-nav-controls">
+                <div class="kb-tick-control">
+                  <button class="kb-arrow-btn" id="btn-kb-row-prev" title="上一份档案 (↑)">↑</button>
+                  <div class="kb-tick-strip" id="kb-tick-strip"></div>
+                  <button class="kb-arrow-btn" id="btn-kb-row-next" title="下一份档案 (↓)">↓</button>
+                </div>
+                <div class="kb-col-control">
+                  <button class="kb-arrow-btn" id="btn-kb-col-prev" title="上一知识域列 (←)">←</button>
+                  <div class="kb-col-readout">
+                    <div class="kb-col-index mono" id="kb-col-index">COLUMN 01 / 06</div>
+                    <div class="kb-col-name" id="kb-col-name">理论 / 八股</div>
+                  </div>
+                  <button class="kb-arrow-btn kb-arrow-accent" id="btn-kb-col-next" title="下一知识域列 (→)">→</button>
+                </div>
+              </div>
+              <div class="kb-shortcut-hint">
+                ← → 切换列 <span class="slash">/</span> ↑ ↓ 前后档案 <span class="slash">/</span> ENTER 展开档案 <span class="slash">/</span> / 检索
+              </div>
+            </div>
+
+            <!-- Bottom-Right Signature -->
+            <div class="kb-bottom-right">
+              <div class="kb-powered">POWERED BY <strong>RHINE LAB</strong> <span class="kb-sig-bar"></span></div>
+              <div class="kb-clock mono">
+                <span id="kb-clock">00:00:00</span>
+                <span class="slash">/</span>
+                <button class="kb-sync-inline mono" id="btn-kb-sync-inline">SYNC NOTES &gt;</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Intermediate Stage: Extracted Cartridge Showcase & Optical Scan HUD -->
+          <div class="kb-extract-hud hidden" id="kb-extract-hud">
+            <div class="extract-frame">
+              <span class="ef-corner ef-tl"></span>
+              <span class="ef-corner ef-tr"></span>
+              <span class="ef-corner ef-bl"></span>
+              <span class="ef-corner ef-br"></span>
+              <div class="extract-scanline" id="extract-scanline"></div>
+            </div>
+
+            <div class="extract-telemetry">
+              <div class="extract-top-row mono">
+                <span class="extract-tag" id="extract-code">EXTRACTING ARCHIVE // X-001</span>
+                <span class="extract-status" id="extract-status">OPTICAL SCAN · DECRYPTING TIER-1/2</span>
+              </div>
+              <div class="extract-title" id="extract-title">--</div>
+              <div class="extract-bar-track">
+                <div class="extract-bar-fill" id="extract-bar-fill"></div>
+              </div>
+              <div class="extract-foot mono">
+                <span id="extract-meta">CLEARANCE L1 · DISTILL --/-- TOK</span>
+                <span class="extract-skip">CLICK / ENTER TO OPEN IMMEDIATELY →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Flat List View Overlay (toggleable from top-right LIST VIEW) -->
+        <div id="kb-list-wrap" class="kb-list-wrap hidden">
+          <div class="toolbar">
+            <input type="text" id="kb-search" class="search-input" placeholder="ZERO-TOKEN FTS5 检索（例：Raft、TLB、std::move、单调栈）..." />
+            <select id="kb-domain-filter">
+              <option value="">ALL SECTORS</option>
+              <option value="theory">理论 (theory)</option>
+              <option value="project">项目 (project)</option>
+              <option value="syntax">语法 (syntax)</option>
+              <option value="algorithm">算法 (algorithm)</option>
+              <option value="new_tech">新技术 (new_tech)</option>
+              <option value="english">英语 (english)</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="btn-kb-back-3d">返回 3D 档案阵列</button>
+          </div>
+          <div id="kb-cards-list" class="cards-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: TOKEN BENCHMARK -->
+      <section id="view-benchmark" class="view">
+        <div class="toolbar">
+          <div class="control-group">
+            <label class="mono">SIMULATION SCALE // 模拟题量</label>
+            <select id="bench-questions">
+              <option value="10" selected>10 题 (20 LLM CALLS)</option>
+              <option value="20">20 题 (40 LLM CALLS)</option>
+              <option value="30">30 题 (60 LLM CALLS)</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="btn-run-bench">运行对比实验 →</button>
+          <span class="muted mono" id="bench-meta"></span>
+        </div>
+
+        <div class="panel corner-ticks">
+          <div class="panel-header">
+            <div>
+              <div class="panel-kicker mono">TELEMETRY COMPARISON</div>
+              <h2>有效计费 Input Token 对比（越短越省）</h2>
+            </div>
+            <span class="spec-tag spec-tag-accent mono">KV-CACHE -75% · O(1) STATE</span>
+          </div>
+          <div id="bench-bars" class="bench-bars"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-kicker mono">RAW EXPERIMENT LOG</div>
+              <h2>详细量化对照表</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>上下文工程策略</th>
+                  <th class="num">原始 Input</th>
+                  <th class="num">Cached</th>
+                  <th class="num">有效 Input</th>
+                  <th class="num">Output</th>
+                  <th class="num">节省比例</th>
+                  <th class="num">估算费用</th>
+                </tr>
+              </thead>
+              <tbody id="bench-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: SETTINGS -->
+      <section id="view-settings" class="view">
+        <div class="panel corner-ticks">
+          <div class="panel-header">
+            <div>
+              <div class="panel-kicker mono">RUNTIME CONFIGURATION</div>
+              <h2>终端参数与分层路由配置</h2>
+            </div>
+            <span class="spec-tag mono">ENV-DRIVEN</span>
+          </div>
+          <div id="settings-grid" class="settings-grid"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-kicker mono">API UPLINK GUIDE</div>
+              <h2>接入真实大模型（OpenAI / DeepSeek / Gemini / Ollama）</h2>
+            </div>
+          </div>
+          <pre class="code-block">$env:PYTHONPATH="src"
+$env:LLM_API_KEY="your-api-key"
+$env:LLM_BASE_URL="https://api.openai.com/v1"
+$env:LLM_CHEAP_MODEL="gpt-4o-mini"
+$env:LLM_STRONG_MODEL="gpt-4o"
+python -m study_agent web --port 8765</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Card Inspector Modal (Tier 1 vs Tier 2) -->
+  <div id="card-modal" class="modal hidden">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog corner-ticks">
+      <div class="modal-header">
+        <div>
+          <div class="panel-kicker mono">ARCHIVE INSPECTOR // TIER-1 VS TIER-2</div>
+          <div class="modal-title" id="modal-breadcrumb">--</div>
+          <div class="muted mono" id="modal-meta">--</div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary btn-sm" id="btn-modal-quiz">就考这张档案 →</button>
+          <button class="btn btn-outline btn-sm" id="btn-modal-close">关闭</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="compare-grid">
+          <div class="compare-col">
+            <div class="ctx-label mono">TIER 1 // 本地零 Token 蒸馏卡片 (L1/L2 默认发送)</div>
+            <pre id="modal-distilled"></pre>
+          </div>
+          <div class="compare-col">
+            <div class="ctx-label mono">TIER 2 // 原始笔记切片 (L3/L4 与代码/项目拷打按需加载)</div>
+            <pre id="modal-raw"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zero-Token FTS5 Search Modal for 3D KB -->
+  <div id="kb-search-modal" class="modal hidden">
+    <div class="modal-backdrop" id="kb-search-backdrop"></div>
+    <div class="modal-dialog corner-ticks" style="max-width:640px;">
+      <div class="modal-header">
+        <div>
+          <div class="panel-kicker mono">ZERO-TOKEN FTS5 // BM25 ARCHIVE INDEX</div>
+          <div class="modal-title">档案库快速检索与 3D 定位</div>
+        </div>
+        <button class="btn btn-outline btn-sm mono" id="btn-kb-search-close">ESC ✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="kb-modal-search-input" class="search-input" style="width:100%;margin-bottom:12px;" placeholder="输入关键词（如 Raft、TLB、std::move、单调栈、Latency）..." />
+        <div id="kb-modal-search-results" class="cards-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
