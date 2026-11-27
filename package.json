@@ -1,0 +1,23 @@
+{
+  "name": "cs-smart-review-agent",
+  "version": "1.0.0",
+  "description": "面向计算机科学专业的低 Token、高质量智能学习复习巩固 Agent（TypeScript 复刻版）",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "bin": {
+    "study-agent": "./src/cli.ts"
+  },
+  "scripts": {
+    "start": "node src/cli.ts",
+    "test": "node --test tests/",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.0"
+  }
+}
