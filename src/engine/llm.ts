@@ -125,6 +125,17 @@ const KEYWORD_STOP = new Set([
   "theory", "syntax", "new_tech", "project", "algorithm", "english",
 ]);
 
+/**
+ * 对齐 Python `json.dumps(obj, ensure_ascii=False)` 的默认分隔符（", " / ": "），
+ * 保证离线模拟考官输出与原版逐字一致；仅用于本模块的扁平响应对象。
+ */
+function pyFlatJson(obj: Record<string, string | number | boolean>): string {
+  const entries = Object.entries(obj).map(
+    ([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`,
+  );
+  return "{" + entries.join(", ") + "}";
+}
+
 export class OfflineMockProvider implements LLMProvider {
   private readonly seenPrefixes = new Set<string>();
 
@@ -265,7 +276,7 @@ export class OfflineMockProvider implements LLMProvider {
       respObj = { rating, verdict, gap, followup };
     }
 
-    const content = JSON.stringify(respObj);
+    const content = pyFlatJson(respObj as Record<string, string | number | boolean>);
     const outTok = estimateTokens(content);
     return {
       content,
