@@ -79,7 +79,12 @@ node --no-warnings src/cli.ts review --count 5
 | `study_agent/engine/*` | `src/engine/*` | Prompt 前缀、LLM Provider、复习引擎（异步 fetch） |
 | `study_agent/benchmark/runner.py` | `src/benchmark/runner.ts` | 4 策略 Token 效率对比 |
 | `study_agent/cli.py` | `src/cli.ts` | 命令行入口 |
-| `study_agent/web/server.py` + `web/static` | `src/web/server.ts` + `src/web/static` | Web 服务（`node:http`）与静态前端 |
+| `study_agent/web/server.py` | `src/web/server.ts` | Web 服务（`node:http`） |
+| `study_agent/web/static/app.js`、`rhine_scene.js` | `web/frontend/app.ts`、`rhine_scene.ts` | 前端第一方代码（TS 源码，`npm run build:web` 编译产出 `src/web/static/*.js`） |
+
+> 关于「为什么产物里还有 JS」：浏览器无法直接执行 TypeScript，TS 源码必须编译成 JS 才能运行。
+> 因此本项目保证 **所有第一方代码均为 TS 源码**，而浏览器加载的 `.js` 是构建产物（已随仓库提交，运行不强制构建）；
+> `vendor/three.module.min.js` 为第三方 Three.js 压缩产物，不属于第一方代码。
 
 已验证的对齐点：知识库切片/蒸馏数值、4 策略基准实验输出、离线模拟考官 JSON 输出均与 Python 版逐位一致；测试套件 12 个用例与原版一一对应。
 
@@ -95,5 +100,6 @@ node --no-warnings src/cli.ts review --count 5
 
 ```powershell
 npm test           # node --test，12 个用例
-npm run typecheck  # tsc --noEmit
+npm run typecheck  # tsc --noEmit（后端 + 前端两个 tsconfig）
+npm run build:web  # 编译 web/frontend/*.ts -> src/web/static/*.js（改动前端后需要执行）
 ```
