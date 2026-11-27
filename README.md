@@ -50,7 +50,7 @@ node --no-warnings src/cli.ts stats
 # 6. 运行 Token 效率对比实验
 node --no-warnings src/cli.ts benchmark --questions 10
 
-# 7. 启动本地 Web 复习工作台（http://127.0.0.1:8765）
+# 7. 启动本地 Web 复习工作台（http://127.0.0.1:8765，首次需先 npm run build:web）
 node --no-warnings src/cli.ts web --offline
 ```
 
@@ -80,10 +80,11 @@ node --no-warnings src/cli.ts review --count 5
 | `study_agent/benchmark/runner.py` | `src/benchmark/runner.ts` | 4 策略 Token 效率对比 |
 | `study_agent/cli.py` | `src/cli.ts` | 命令行入口 |
 | `study_agent/web/server.py` | `src/web/server.ts` | Web 服务（`node:http`） |
-| `study_agent/web/static/app.js`、`rhine_scene.js` | `web/frontend/app.ts`、`rhine_scene.ts` | 前端第一方代码（TS 源码，`npm run build:web` 编译产出 `src/web/static/*.js`） |
+| `study_agent/web/static/app.js`、`rhine_scene.js` | `web/frontend/app.ts`、`rhine_scene.ts` | 前端第一方代码（TS 源码，`npm run build:web` 编译产出 `src/web/static/*.js`，产物不入库） |
 
 > 关于「为什么产物里还有 JS」：浏览器无法直接执行 TypeScript，TS 源码必须编译成 JS 才能运行。
-> 因此本项目保证 **所有第一方代码均为 TS 源码**，而浏览器加载的 `.js` 是构建产物（已随仓库提交，运行不强制构建）；
+> 因此本项目保证 **所有第一方代码均为 TS 源码**，浏览器加载的 `.js` 是构建产物（已加入 `.gitignore`，
+> 克隆后使用 Web 界面前需先执行 `npm run build:web`）；
 > `vendor/three.module.min.js` 为第三方 Three.js 压缩产物，不属于第一方代码。
 
 已验证的对齐点：知识库切片/蒸馏数值、4 策略基准实验输出、离线模拟考官 JSON 输出均与 Python 版逐位一致；测试套件 12 个用例与原版一一对应。
@@ -101,5 +102,5 @@ node --no-warnings src/cli.ts review --count 5
 ```powershell
 npm test           # node --test，12 个用例
 npm run typecheck  # tsc --noEmit（后端 + 前端两个 tsconfig）
-npm run build:web  # 编译 web/frontend/*.ts -> src/web/static/*.js（改动前端后需要执行）
+npm run build:web  # 编译 web/frontend/*.ts -> src/web/static/*.js（使用 web 界面前需执行）
 ```

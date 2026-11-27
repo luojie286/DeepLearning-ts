@@ -6,3 +6,7 @@ data/
 *.db-shm
 dist/
 __pycache__/
+
+# 前端构建产物（npm run build:web 生成）
+src/web/static/app.js
+src/web/static/rhine_scene.js
