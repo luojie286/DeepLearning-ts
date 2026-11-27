@@ -1,0 +1,2 @@
+# 第三方 vendored 代码，不计入 GitHub Linguist 语言统计
+src/web/static/vendor/** linguist-vendored
